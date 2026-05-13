@@ -1,26 +1,235 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ig-void: #0a0c1c;
+  --ig-surface: #0f1128;
+  --ig-elevated: #151832;
+  --ig-border: rgba(255, 255, 255, 0.1);
+  --ig-cyan: #22d3ee;
+  --ig-fuchsia: #e879f9;
+  --ig-violet: #a78bfa;
+  --ig-amber: #fcd34d;
+  --ig-rose: #fb7185;
+  --ig-text: #e8eaf8;
+  --ig-muted: #8b93c9;
+  --ig-btn: #0f766e;
+  --ig-btn-hover: #115e59;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ig-void: var(--ig-void);
+  --color-ig-surface: var(--ig-surface);
+  --color-ig-elevated: var(--ig-elevated);
+  --color-ig-border: var(--ig-border);
+  --color-ig-cyan: var(--ig-cyan);
+  --color-ig-fuchsia: var(--ig-fuchsia);
+  --color-ig-violet: var(--ig-violet);
+  --color-ig-text: var(--ig-text);
+  --color-ig-muted: var(--ig-muted);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-orbitron);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ig-text);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--ig-fuchsia) 45%, transparent);
+  color: var(--ig-text);
+}
+
+@keyframes ig-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ig-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes ig-blob-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(6%, 10%) scale(1.12);
+  }
+  70% {
+    transform: translate(-5%, 4%) scale(0.96);
+  }
+}
+
+@keyframes ig-blob-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate(-8%, -6%) scale(1);
+  }
+}
+
+@keyframes ig-blob-3 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(4%, -8%) rotate(8deg);
+  }
+}
+
+@keyframes ig-blob-4 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(-6%, 5%);
+    opacity: 0.85;
+  }
+}
+
+.ig-btn-primary {
+  background-color: var(--ig-btn);
+  color: #f0fdfa;
+}
+
+.ig-btn-primary:hover:not(:disabled) {
+  background-color: var(--ig-btn-hover);
+}
+
+.ig-btn-primary:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--ig-cyan) 60%, white);
+  outline-offset: 2px;
+}
+
+.ig-btn-primary:disabled {
+  opacity: 0.65;
+}
+
+.animate-ig-float {
+  animation: ig-float 5.5s ease-in-out infinite;
+}
+
+.animate-ig-pulse-glow {
+  animation: ig-pulse-glow 5s ease-in-out infinite;
+}
+
+.animate-ig-blob-1 {
+  animation: ig-blob-1 22s ease-in-out infinite;
+}
+
+.animate-ig-blob-2 {
+  animation: ig-blob-2 26s ease-in-out infinite;
+}
+
+.animate-ig-blob-3 {
+  animation: ig-blob-3 30s ease-in-out infinite;
+}
+
+.animate-ig-blob-4 {
+  animation: ig-blob-4 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ig-pulse-glow,
+  .animate-ig-float,
+  .animate-ig-blob-1,
+  .animate-ig-blob-2,
+  .animate-ig-blob-3,
+  .animate-ig-blob-4 {
+    animation: none;
+  }
+}
+
+.ig-grid-bg {
+  background-image:
+    linear-gradient(rgba(100, 116, 200, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.ig-glass {
+  background: color-mix(in oklab, var(--ig-elevated) 92%, white 5%);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--ig-border);
+  box-shadow: 0 12px 40px -28px rgba(0, 0, 0, 0.55);
+}
+
+.ig-chip {
+  background: color-mix(in oklab, var(--ig-surface) 90%, white 6%);
+  border: 1px solid var(--ig-border);
+  box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.45);
+}
+
+.ig-card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
+}
+
+.ig-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 24px 48px -20px rgba(99, 102, 241, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-card-hover:hover {
+    transform: none;
+  }
+}
+
+@keyframes ig-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ig-marquee {
+  animation: ig-marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ig-marquee {
+    animation: none;
+  }
+}
+
+.ig-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
